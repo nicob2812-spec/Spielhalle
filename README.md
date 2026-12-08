@@ -1,14 +1,14 @@
-# Golden Felt Spielhalle (Android)
+# Darkbet (Android)
 
-Slots, Blackjack und Roulette als Android-App. **Nur Spielgeld** – Chips haben keinen Wert, keine Käufe, keine Auszahlung.
-
-Die App ist eine WebView um `app/src/main/assets/index.html`, Schriften liegen offline in `assets/fonts` (SIL Open Font License).
+Nicos Casino-Spiel Darkbet (Mines, Dice, Plinko, Tower, Blackjack, Roulette) als Android-App.
+Quelle: `index.html` aus dem Repo `Darkbet`, plus App-Anpassungen fürs Handy (Spielauswahl als Leiste oben, Roulette-Tisch als Raster, Plinko passt auf schmale Bildschirme).
+Alles läuft offline, Balance und Accounts liegen nur lokal auf dem Gerät. Kein Echtgeld.
 
 ## APK holen
-Jeder Push auf `main` baut per GitHub Actions eine signierte APK und hängt sie an ein neues Release.
-Neueste Version: **Releases → Latest → `Spielhalle-1.0.x.apk`**.
+Jeder Push auf `main` baut per GitHub Actions eine signierte APK und hängt sie an ein neues Release:
+**Releases → Latest → `Spielhalle-1.0.x.apk`**.
 
 ## Installieren
 1. APK am Handy runterladen und antippen.
-2. Falls gefragt: „Unbekannte Apps installieren“ für Browser/Dateien erlauben.
-3. Installieren. Updates einfach drüber installieren, die Chips bleiben erhalten (gleicher Schlüssel `app/spielhalle.keystore`).
+2. Falls gefragt: „Unbekannte Apps installieren“ erlauben.
+3. Installieren. Updates einfach drüber installieren (gleicher Schlüssel `app/spielhalle.keystore`).

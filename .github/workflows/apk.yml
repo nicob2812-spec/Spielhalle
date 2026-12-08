@@ -42,6 +42,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v1.0.${{ github.run_number }}" out/*.apk \
-            --title "Golden Felt Spielhalle 1.0.${{ github.run_number }}" \
-            --notes "Neue APK. Runterladen, öffnen, installieren. Deine Chips bleiben beim Update erhalten." \
+            --title "Darkbet 1.0.${{ github.run_number }}" \
+            --notes "Neue APK. Runterladen, öffnen, installieren. Deine Accounts und Balance bleiben beim Update erhalten." \
             --latest
