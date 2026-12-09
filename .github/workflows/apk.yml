@@ -43,5 +43,5 @@ jobs:
         run: |
           gh release create "v1.0.${{ github.run_number }}" out/*.apk \
             --title "Darkbet 1.0.${{ github.run_number }}" \
-            --notes "Neue APK. Runterladen, öffnen, installieren. Deine Accounts und Balance bleiben beim Update erhalten." \
+            --notes "Neue APK. Runterladen, öffnen, installieren. Deine Konten bleiben beim Update erhalten." \
             --latest

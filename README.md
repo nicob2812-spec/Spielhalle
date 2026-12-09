@@ -1,7 +1,8 @@
 # Darkbet (Android)
 
-Nicos Casino-Spiel Darkbet (Mines, Dice, Plinko, Tower, Blackjack, Roulette) als Android-App.
-Quelle: `index.html` aus dem Repo `Darkbet`, plus App-Anpassungen fürs Handy (Spielauswahl als Leiste oben, Roulette-Tisch als Raster, Plinko passt auf schmale Bildschirme).
+Nicos Casino-Spiel Darkbet als Android-App.
+Quelle: `index.html` aus dem Repo `Darkbet`, Branch `ccr-2a658b26-yytdaq` (die überarbeitete Version mit Lobby, Kasse, VIP, Turnier usw.).
+App-Anpassungen: Schriften offline in `assets/fonts` (SIL OFL), Export/Import über Android-Dateidialoge, Zurück-Taste geht durch die Seiten.
 Alles läuft offline, Balance und Accounts liegen nur lokal auf dem Gerät. Kein Echtgeld.
 
 ## APK holen
