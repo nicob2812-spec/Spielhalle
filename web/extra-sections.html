@@ -116,3 +116,51 @@
       <div class="ach-list" id="achList"></div>
     </section>
 
+    <!-- Pferderennen -->
+    <section class="page game" id="p-race" hidden>
+      <div class="stage">
+        <p class="status" id="raceStatus">Pferd wählen, Einsatz setzen, Rennen starten.</p>
+        <div class="track" id="track"></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="race"></div>
+        <div class="field"><span>Dein Pferd</span><div class="horses" id="horsePick"></div></div>
+        <button class="btn primary block" id="raceBtn" data-primary>Rennen starten</button>
+        <p class="note">Sechs Pferde mit festen Siegchancen. Je unwahrscheinlicher der Sieg, desto höher die Quote. Auszahlungsquote 95 %.</p>
+      </aside>
+      <div class="recent" data-recent="race"></div>
+    </section>
+
+    <!-- Sic Bo -->
+    <section class="page game" id="p-sicbo" hidden>
+      <div class="stage">
+        <p class="status" id="sicStatus">Wette wählen und drei Würfel werfen.</p>
+        <div class="dice3" id="dice3"></div>
+        <div class="sic-sum" id="sicSum">–</div>
+      </div>
+      <aside class="panel">
+        <div data-bet="sicbo"></div>
+        <div class="field"><span>Wette</span>
+          <div class="seg seg-wrap" id="sicBet"><button data-v="small" aria-pressed="true">Klein 4–10<small>2×</small></button><button data-v="big" aria-pressed="false">Groß 11–17<small>2×</small></button><button data-v="pair" aria-pressed="false">Pasch<small>2,2×</small></button><button data-v="triple" aria-pressed="false">Drilling<small>34×</small></button></div>
+        </div>
+        <div class="row"><button class="btn primary" id="sicBtn" data-primary>Würfeln</button><button class="btn auto" id="sicAuto">25× Auto</button></div>
+        <p class="note">Klein und Groß verlieren bei einem Drilling. Pasch heißt: mindestens zwei Würfel zeigen das Gleiche. Drilling: alle drei gleich.</p>
+      </aside>
+      <div class="recent" data-recent="sicbo"></div>
+    </section>
+
+    <!-- Schatzkisten -->
+    <section class="page game" id="p-chest" hidden>
+      <div class="stage">
+        <p class="status" id="chestStatus">Einsatz setzen und eine von drei Kisten öffnen.</p>
+        <div class="chests" id="chests"></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="chest"></div>
+        <button class="btn primary block" id="chestBtn" data-primary>Kisten aufstellen</button>
+        <dl class="facts" id="chestOdds"></dl>
+        <p class="note">In jeder Kiste liegt ein zufälliger Multiplikator. Du öffnest eine, danach siehst du, was in den anderen war. Auszahlungsquote 96 %.</p>
+      </aside>
+      <div class="recent" data-recent="chest"></div>
+    </section>
+

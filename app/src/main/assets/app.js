@@ -66,6 +66,7 @@
     coin: ['#coinH'],
     chicken: ['#chickStep'],
     scratch: ['#scratchAll'],
+    sicbo: ['#sicBet'],
   };
   const rowOf = el => el.closest('.row, .field') || el;
 

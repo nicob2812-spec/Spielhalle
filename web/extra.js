@@ -56,7 +56,8 @@ ACH.push(
   ['balance_100k', 'Sechsstellig', 'Besitze 100.000 $.'],
   ['wager_100k', 'Umsatzkönig', 'Setze insgesamt 100.000 $.'],
 );
-const ACH_REWARD = key => ({ balance_100k: 5000, wager_100k: 3000, level_25: 5000, rounds_2000: 3000, mult_100: 2500, chick_all: 2000, scratch_7: 2000, poker_quads: 1500, streak_7: 1500, spin_1000: 500, coin_10: 1500, balance_10k: 1000, level_10: 1500 }[key] || 250);
+const ACH_REWARD_EXTRA = { balance_100k: 5000, wager_100k: 3000, level_25: 5000, rounds_2000: 3000, mult_100: 2500, chick_all: 2000, scratch_7: 2000, poker_quads: 1500, streak_7: 1500, spin_1000: 500, coin_10: 1500, balance_10k: 1000, level_10: 1500 };
+const ACH_REWARD = key => ACH_REWARD_EXTRA[key] || 250;
 unlock = (a, key) => {
   if (a.ach[key]) return;
   a.ach[key] = true;

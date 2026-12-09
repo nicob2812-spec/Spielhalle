@@ -52,6 +52,9 @@ sub('    <button class="nav" data-go="slots"><svg class="ico"><use href="#i-slot
     <button class="nav" data-go="coin"><svg class="ico"><use href="#i-limbo"/></svg>Münzwurf</button>
     <button class="nav" data-go="baccarat"><svg class="ico"><use href="#i-blackjack"/></svg>Baccarat</button>
     <button class="nav" data-go="chicken"><svg class="ico"><use href="#i-tower"/></svg>Hühnerlauf</button>
+    <button class="nav" data-go="race"><svg class="ico"><use href="#i-crash"/></svg>Pferderennen</button>
+    <button class="nav" data-go="sicbo"><svg class="ico"><use href="#i-dice"/></svg>Sic Bo</button>
+    <button class="nav" data-go="chest"><svg class="ico"><use href="#i-gift"/></svg>Schatzkisten</button>
     <button class="nav" data-go="shop"><svg class="ico"><use href="#i-shop"/></svg>Shop</button>
     <button class="nav" data-go="erfolge"><svg class="ico"><use href="#i-star"/></svg>Erfolge</button>''')
 
@@ -68,8 +71,8 @@ sub('  <button data-go="shop"><svg class="ico"><use href="#i-shop"/></svg>Shop</
 # Neue Seiten, Overlays, Logik
 sub('    <!-- VIP -->', (WEB / 'extra-sections.html').read_text(encoding='utf-8') + '    <!-- VIP -->')
 sub('<dialog id="dlgSettings"', (WEB / 'extra-overlays.html').read_text(encoding='utf-8') + '\n<dialog id="dlgSettings"')
-sub('/* ---------- Start ---------- */', (WEB / 'extra.js').read_text(encoding='utf-8') + '\n/* ---------- Start ---------- */')
-sub("  renderTop(); go(location.hash.slice(1) || 'lobby');", "  initExtra(); renderTop(); go(location.hash.slice(1) || 'lobby'); afterStart();")
+sub('/* ---------- Start ---------- */', (WEB / 'extra.js').read_text(encoding='utf-8') + '\n' + (WEB / 'extra2.js').read_text(encoding='utf-8') + '\n/* ---------- Start ---------- */')
+sub("  renderTop(); go(location.hash.slice(1) || 'lobby');", "  initExtra(); initExtra2(); renderTop(); go(location.hash.slice(1) || 'lobby'); afterStart();")
 
 # Styles und App-Schicht einbinden
 sub('</head>', '<link rel="stylesheet" href="extra.css">\n<link rel="stylesheet" href="app.css">\n</head>')

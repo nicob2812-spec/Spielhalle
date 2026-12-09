@@ -189,3 +189,90 @@
 }
 #p-shop .lead { margin-top: 4px; }
 #p-poker .stage { padding-top: 84px; }
+
+/* ===================== Teil 2: Pferderennen ===================== */
+.track{position:relative;width:100%;max-width:560px;margin:8px auto 0;display:grid;gap:6px;padding:10px 10px 10px 8px;border-radius:14px;
+  background:repeating-linear-gradient(90deg,#3b2a18 0 22px,#43301c 22px 44px);box-shadow:inset 0 0 0 2px rgba(219,166,66,.25)}
+.tlane{position:relative;height:42px;border-radius:8px;background:rgba(0,0,0,.22);border-bottom:2px dashed rgba(244,234,220,.12);overflow:visible}
+.tlane.mine{background:rgba(219,166,66,.18);box-shadow:inset 0 0 0 1px rgba(219,166,66,.55)}
+.tlane.won{background:rgba(98,217,163,.25);box-shadow:inset 0 0 0 2px #62d9a3;animation:laneWin .6s ease 3}
+@keyframes laneWin{50%{background:rgba(98,217,163,.5)}}
+.tnum{position:absolute;left:6px;top:50%;transform:translateY(-50%);font:700 12px/1 var(--sans,system-ui);color:rgba(244,234,220,.55);z-index:1}
+.horse{position:absolute;top:2px;width:56px;height:36px;margin-left:14px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));will-change:left,transform}
+.horse svg{width:100%;height:100%}
+.finish{position:absolute;top:6px;bottom:6px;right:10px;width:10px;background:conic-gradient(#f4eadc 25%,#111 0 50%,#f4eadc 0 75%,#111 0) 0 0/10px 10px;border-radius:2px;opacity:.85}
+.horses{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--raised);color:var(--ink);cursor:pointer;position:relative;overflow:hidden}
+.hbtn i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.hbtn b{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hbtn small{color:var(--brass);font-weight:700;font-size:12px}
+.hbtn.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset;background:color-mix(in srgb,var(--c) 18%,var(--raised))}
+
+/* ===================== Sic Bo ===================== */
+.dice3{display:flex;justify-content:center;gap:18px;margin:26px auto 8px;perspective:600px}
+.die{width:72px;height:72px;border-radius:14px;background:linear-gradient(145deg,#fffaf0,#e4d6bf);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;gap:4px;
+  box-shadow:0 8px 16px rgba(0,0,0,.45),inset 0 -4px 0 rgba(0,0,0,.12)}
+.die i{border-radius:50%;place-self:center;width:12px;height:12px}
+.die i.on{background:radial-gradient(circle at 35% 35%,#5a1018,#1b0f14)}
+.die.roll{animation:dieRoll .14s linear infinite}
+@keyframes dieRoll{0%{transform:rotate(-14deg) translateY(-6px) scale(.95)}50%{transform:rotate(12deg) translateY(4px)}100%{transform:rotate(-14deg) translateY(-6px) scale(.95)}}
+.sic-sum{text-align:center;font:600 54px/1 var(--display);color:var(--ink);margin:10px 0 4px;transition:color .3s,transform .3s}
+.sic-sum.win{color:#62d9a3;transform:scale(1.12)}
+.sic-sum.lose{color:rgba(244,234,220,.45)}
+.seg.seg-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg.seg-wrap button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;line-height:1.15}
+.seg.seg-wrap small{color:var(--brass);font-weight:700;font-size:12px}
+
+/* ===================== Schatzkisten ===================== */
+.chests{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:520px;margin:22px auto 6px}
+.chest{appearance:none;border:0;background:radial-gradient(circle at 50% 80%,rgba(219,166,66,.14),transparent 70%);padding:6px 0;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:14px;transition:transform .2s}
+.chest:not(:disabled):hover,.chest:not(:disabled):active{transform:translateY(-4px) scale(1.03)}
+.chest:not(:disabled){animation:chestWiggle 2.4s ease-in-out infinite}
+.chest:nth-child(2):not(:disabled){animation-delay:.3s}.chest:nth-child(3):not(:disabled){animation-delay:.6s}
+@keyframes chestWiggle{0%,80%,100%{transform:none}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
+.chest:disabled{cursor:default}
+.chest-svg{width:100%;max-width:120px;overflow:visible}
+.chest .lid{transform-origin:50% 38%;transform-box:fill-box;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.chest.open .lid{transform:translateY(-6px) rotate(-18deg)}
+.chest.open:not(.mine){opacity:.55;filter:saturate(.6)}
+.chest b{font:600 22px/1 var(--display);min-height:24px}
+.chest.mine b{color:var(--brass);font-size:28px}
+.chest.mine.rich{filter:drop-shadow(0 0 18px rgba(219,166,66,.7))}
+.chest.mine.empty b{color:rgba(244,234,220,.5)}
+.chest.mine.rich .chest-svg{animation:chestGlow .9s ease 2}
+@keyframes chestGlow{50%{transform:scale(1.1)}}
+
+/* ===================== Jackpot + Wochen ===================== */
+.promo.pj{background:radial-gradient(circle at 80% 0%,rgba(255,215,120,.35),transparent 55%),linear-gradient(135deg,#7a1020,#2a0812 60%,#3a2408);border-color:#b8862c;position:relative;overflow:hidden}
+.promo.pj::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 80%,rgba(255,230,160,.18) 88%,transparent 96%);animation:jpSweep 6s linear infinite;pointer-events:none}
+@keyframes jpSweep{to{transform:rotate(360deg)}}
+.jp-num{display:block;font:600 44px/1 var(--display);color:#ffd77a;text-shadow:0 0 22px rgba(255,200,90,.55);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.promo.pj p{position:relative;z-index:1}.promo.pj h2{position:relative;z-index:1;color:#ffe3a3}
+.jp-hint{font-size:12.5px!important;opacity:.75}
+.promo.pw .quests li{list-style:none}
+.promo.pw .quests li.done span{text-decoration:line-through;opacity:.6}
+
+/* ===================== Belohnungspfad ===================== */
+#pathBox{margin:8px 0 22px}
+.path{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}
+.pnode{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);opacity:.6;position:relative}
+.pnode b{font-size:13px;color:var(--muted,#bbb)}
+.pnode span{font:600 22px/1.1 var(--display);color:var(--brass)}
+.pnode small{font-size:12px;color:var(--ink)}
+.pnode i{font-style:normal;margin-top:auto;font-size:18px}
+.pnode .btn{margin-top:auto;padding:8px 12px;font-size:14px}
+.pnode.reach{opacity:1;border-color:var(--brass);box-shadow:0 0 0 1px rgba(219,166,66,.35),0 8px 22px rgba(219,166,66,.15)}
+.pnode.reach:not(.took){animation:pnPulse 1.8s ease-in-out infinite}
+@keyframes pnPulse{50%{box-shadow:0 0 0 2px rgba(219,166,66,.7),0 10px 28px rgba(219,166,66,.35)}}
+.pnode.took{opacity:.8;border-color:#2f8a5f}
+.pnode.took i{color:#62d9a3}
+
+/* ===================== Game-Feel ===================== */
+.flycoin{position:fixed;width:18px;height:18px;border-radius:50%;z-index:9999;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#f0c35a 40%,#a87420 75%);box-shadow:0 0 8px rgba(255,200,90,.7),inset 0 -2px 0 rgba(0,0,0,.25)}
+#balance.bump{animation:balBump .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes balBump{40%{transform:scale(1.22);color:#ffd77a;text-shadow:0 0 14px rgba(255,210,120,.8)}}
+.btn,.seg button,.tabbar button,.quick button,.shop-item{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0);animation:ripple .55s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.promo.pj::after,.chest,.pnode.reach{animation:none!important}}
