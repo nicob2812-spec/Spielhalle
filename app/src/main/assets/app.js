@@ -38,10 +38,13 @@
   const quick = document.createElement('div');
   quick.className = 'quick';
   quick.innerHTML = [
+    ['daily', '', 'i-gift', 'Belohnungen'],
+    ['go', 'erfolge', 'i-star', 'Erfolge'],
     ['go', 'turnier', 'i-turnier', 'Turnier'],
     ['go', 'vip', 'i-vip', 'VIP-Club'],
     ['open', 'limits', 'i-limits', 'Spiellimits'],
     ['open', 'fair', 'i-fair', 'Fairness'],
+    ['open', 'settings', 'i-gear', 'Einstellungen'],
   ].map(([k, v, i, t]) => `<button type="button" data-${k}="${v}"><svg class="ico"><use href="#${i}"/></svg>${t}</button>`).join('');
   const promos = $('#p-lobby .promos');
   if (promos) promos.after(quick);
@@ -60,6 +63,9 @@
     blackjack: ['#bjHit', '#bjInsRow'],
     hilo: ['#hiA'],
     roulette: ['#rouChip', '#rouUndo'],
+    coin: ['#coinH'],
+    chicken: ['#chickStep'],
+    scratch: ['#scratchAll'],
   };
   const rowOf = el => el.closest('.row, .field') || el;
 
@@ -94,7 +100,7 @@
 
   /* ---------- Seitenwechsel beobachten ---------- */
   let current = visiblePage();
-  const order = ['lobby', ...gameIds, 'rang', 'profil', 'vip', 'turnier'];
+  const order = ['lobby', ...gameIds, 'rang', 'shop', 'profil', 'erfolge', 'vip', 'turnier'];
   function sync(force) {
     const p = visiblePage();
     if (p === current && !force) return;
@@ -103,6 +109,8 @@
     document.body.classList.toggle('in-game', inGame);
     Object.entries(docks).forEach(([g, d]) => { d.hidden = g !== p; });
     setDockH(inGame ? docks[p] : null);
+    const tab = ['rang', 'profil', 'shop'].includes(p) ? p : 'lobby';
+    $$('.tabbar [data-go]').forEach(b => b.dataset.go === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     const sec = $('#p-' + p);
     if (sec && !force && mobile()) {
       sec.classList.remove('enter', 'back'); void sec.offsetWidth;

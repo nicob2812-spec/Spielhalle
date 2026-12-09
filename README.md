@@ -19,3 +19,10 @@ Jeder Push auf `main` baut per GitHub Actions eine signierte APK und hängt sie 
 App-Leiste mit Zurück-Pfeil, Bottom-Navigation, Einsatz und Start-Knopf unten in der Daumenzone,
 Seitenübergänge, Dialoge als Bottom-Sheets, Vibration bei Gewinnen. Die Spiellogik bleibt unverändert,
 so lässt sich eine neue Darkbet-Version einfach als `index.html` einsetzen (plus die zwei Einbindungen).
+
+## Erweiterung (Dezember 2026)
+`web/` enthält die Quellen: Original-Darkbet + `extra-*.html`, `extra.js`, `extra.css`.
+`python3 tools/build.py` baut daraus `app/src/main/assets/index.html`.
+Neu: Rubbellos, Video-Poker, Münzwurf, Baccarat, Hühnerlauf, Login-Serie, Gratis-Dreh,
+Spiel des Tages und Happy Hour (mehr XP), Shop (Kartenrücken, Tischfilz, Titel),
+Erfolge-Seite mit Belohnungen, Feier-Bildschirme, Startbildschirm.

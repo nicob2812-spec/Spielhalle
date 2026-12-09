@@ -1,0 +1,118 @@
+
+    <!-- Rubbellos -->
+    <section class="page game" id="p-scratch" hidden>
+      <div class="stage">
+        <p class="status" id="scratchStatus">Los kaufen und mit dem Finger freirubbeln.</p>
+        <div class="scard" id="scard">
+          <div class="scard-head"><b>Goldrausch</b><span>Drei gleiche Symbole gewinnen</span></div>
+          <div class="scard-field"><div class="sgrid" id="sgrid"></div><canvas id="scratchCanvas"></canvas></div>
+          <div class="scard-foot" id="scratchFoot">Los Nr. –</div>
+        </div>
+      </div>
+      <aside class="panel">
+        <div data-bet="scratch"></div>
+        <button class="btn primary block" id="scratchBtn" data-primary>Los kaufen</button>
+        <button class="btn" id="scratchAll" disabled>Alles aufdecken</button>
+        <dl class="facts" id="scratchPays"></dl>
+        <p class="note">Jedes Los hat neun Felder. Kommt ein Symbol dreimal vor, gewinnst du den Multiplikator aus der Tabelle. Das Ergebnis steht beim Kauf fest. Auszahlungsquote 90 %.</p>
+      </aside>
+      <div class="recent" data-recent="scratch"></div>
+    </section>
+
+    <!-- Video-Poker -->
+    <section class="page game" id="p-poker" hidden>
+      <div class="stage">
+        <p class="status" id="pokerStatus">Geben, Karten zum Halten antippen, dann tauschen.</p>
+        <div class="vp-pay" id="vpPay"></div>
+        <div class="vp-hand" id="vpHand"></div>
+        <div class="vp-rank" id="vpRank"></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="poker"></div>
+        <button class="btn primary block" id="pokerBtn" data-primary>Karten geben</button>
+        <p class="note">Jacks or Better mit einem Deck. Ab einem Paar Buben gibt es Geld zurück. Tippe Karten an, die du halten willst – der Rest wird einmal getauscht. Mit bester Spielweise rund 99,5 % Auszahlungsquote.</p>
+      </aside>
+      <div class="recent" data-recent="poker"></div>
+    </section>
+
+    <!-- Münzwurf -->
+    <section class="page game" id="p-coin" hidden>
+      <div class="stage">
+        <p class="status" id="coinStatus">Runde starten, dann Kopf oder Zahl tippen.</p>
+        <div class="coin-wrap"><div class="coin" id="coin"><div class="face heads"><span>K</span></div><div class="face tails"><span>Z</span></div></div><div class="coin-shadow"></div></div>
+        <div class="coin-trail" id="coinTrail"></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="coin"></div>
+        <div class="row" id="coinRow">
+          <button class="btn tall" id="coinH" disabled>Kopf</button>
+          <button class="btn tall" id="coinT" disabled>Zahl</button>
+        </div>
+        <button class="btn primary block" id="coinBtn" data-primary>Runde starten</button>
+        <dl class="facts">
+          <div><dt>Richtige Würfe</dt><dd id="coinSteps">0</dd></div>
+          <div><dt>Multiplikator</dt><dd id="coinMult">1,00×</dd></div>
+          <div><dt>Nächster Wurf</dt><dd id="coinNext">1,98×</dd></div>
+        </dl>
+        <p class="note">Jeder richtige Wurf verdoppelt fast deinen Multiplikator (×1,98). Ein falscher Tipp beendet die Runde. Auszahlen geht nach jedem Treffer. Höchstens 20 Würfe.</p>
+      </aside>
+      <div class="recent" data-recent="coin"></div>
+    </section>
+
+    <!-- Baccarat -->
+    <section class="page game" id="p-baccarat" hidden>
+      <div class="stage">
+        <p class="status" id="bacStatus">Auf Spieler, Bank oder Unentschieden setzen.</p>
+        <div class="bac">
+          <div class="bac-side" id="bacPSide"><p>Spieler <b id="bacPSum"></b></p><div class="hand" id="bacP"></div></div>
+          <div class="bac-vs">gegen</div>
+          <div class="bac-side" id="bacBSide"><p>Bank <b id="bacBSum"></b></p><div class="hand" id="bacB"></div></div>
+        </div>
+        <div class="bac-road" id="bacRoad"></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="baccarat"></div>
+        <div class="field"><span>Setzen auf</span>
+          <div class="seg" id="bacSide"><button data-v="p" aria-pressed="true">Spieler 1:1</button><button data-v="t" aria-pressed="false">Gleich 8:1</button><button data-v="b" aria-pressed="false">Bank 0,95:1</button></div>
+        </div>
+        <div class="row"><button class="btn primary" id="bacBtn" data-primary>Karten geben</button><button class="btn auto" id="bacAuto">25× Auto</button></div>
+        <p class="note">Punkt-Baccarat mit acht Decks und den festen Zieh-Regeln. Wer näher an 9 liegt, gewinnt. Bei Gleichstand bekommst du Spieler- und Bank-Einsätze zurück. Auf die Bank gibt es 5 % Kommission.</p>
+      </aside>
+      <div class="recent" data-recent="baccarat"></div>
+    </section>
+
+    <!-- Hühnerlauf -->
+    <section class="page game" id="p-chicken" hidden>
+      <div class="stage">
+        <p class="status" id="chickStatus">Schwierigkeit wählen und loslaufen.</p>
+        <div class="road-wrap"><div class="road" id="road"></div></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="chicken"></div>
+        <div class="field"><span>Verkehr</span>
+          <div class="seg" id="chickDiff"><button data-v="easy" aria-pressed="false">Ruhig</button><button data-v="medium" aria-pressed="true">Normal</button><button data-v="hard" aria-pressed="false">Rushhour</button></div>
+        </div>
+        <button class="btn" id="chickStep" disabled>Nächste Spur</button>
+        <button class="btn primary block" id="chickBtn" data-primary>Loslaufen</button>
+        <dl class="facts">
+          <div><dt>Geschaffte Spuren</dt><dd id="chickLanes">0 von 15</dd></div>
+          <div><dt>Multiplikator</dt><dd id="chickMult">1,00×</dd></div>
+          <div><dt>Chance nächste Spur</dt><dd id="chickChance">–</dd></div>
+        </dl>
+        <p class="note">Das Huhn läuft Spur für Spur über die Straße. Jede Spur erhöht den Multiplikator – wird es erwischt, ist der Einsatz weg. Auszahlen geht nach jeder Spur. Auszahlungsquote 99 %.</p>
+      </aside>
+      <div class="recent" data-recent="chicken"></div>
+    </section>
+
+    <!-- Shop -->
+    <section class="page" id="p-shop" hidden>
+      <p class="lead">Gib dein Spielgeld für Aussehen und Titel aus. Gekauftes bleibt für immer im Konto.</p>
+      <div id="shopBody"></div>
+    </section>
+
+    <!-- Erfolge -->
+    <section class="page" id="p-erfolge" hidden>
+      <div class="ach-head"><div class="ach-ring" id="achRing"></div><div><h2 id="achCount"></h2><p class="note">Jeder Erfolg bringt eine Belohnung in Spielgeld.</p></div></div>
+      <div class="ach-list" id="achList"></div>
+    </section>
+
