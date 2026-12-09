@@ -13,3 +13,9 @@ Jeder Push auf `main` baut per GitHub Actions eine signierte APK und hängt sie 
 1. APK am Handy runterladen und antippen.
 2. Falls gefragt: „Unbekannte Apps installieren“ erlauben.
 3. Installieren. Updates einfach drüber installieren (gleicher Schlüssel `app/spielhalle.keystore`).
+
+## Handy-App-Schicht
+`assets/app.css` + `assets/app.js` liegen über dem Original-`index.html` und machen daraus eine App:
+App-Leiste mit Zurück-Pfeil, Bottom-Navigation, Einsatz und Start-Knopf unten in der Daumenzone,
+Seitenübergänge, Dialoge als Bottom-Sheets, Vibration bei Gewinnen. Die Spiellogik bleibt unverändert,
+so lässt sich eine neue Darkbet-Version einfach als `index.html` einsetzen (plus die zwei Einbindungen).

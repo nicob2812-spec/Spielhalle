@@ -144,8 +144,9 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // Zurück-Taste: erst durch die Darkbet-Seiten zurück, dann App in den Hintergrund.
-        if (web != null && web.canGoBack()) web.goBack();
-        else moveTaskToBack(true);
+        // Zurück-Taste: Sheet schließen, aus dem Spiel zur Lobby, in der Lobby App in den Hintergrund.
+        if (web == null) { moveTaskToBack(true); return; }
+        web.evaluateJavascript("window.dbBack ? window.dbBack() : 'exit'",
+                v -> { if (v == null || v.contains("exit")) moveTaskToBack(true); });
     }
 }
