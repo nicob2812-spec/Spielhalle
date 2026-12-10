@@ -99,3 +99,17 @@ function initExtra4() {
   setInterval(() => { if (!BL.on && Math.random() < 0.22) shootingStar(); }, 20000);
   window.__dbStar = shootingStar;
 }
+
+/* ---------- Avatare im Shop ---------- */
+SHOP.avatar = { name: 'Avatar', items: [['', 'Standard', 0], ['😎', 'Cool', 1500], ['🦊', 'Fuchs', 2000], ['🤖', 'Roboter', 3000], ['🐺', 'Wolf', 3500], ['💀', 'Totenkopf', 5000], ['🦄', 'Einhorn', 6000], ['🦁', 'Löwe', 8000], ['🐉', 'Drache', 12000], ['👑', 'Krone', 25000]] };
+const _shopState4 = shopState;
+shopState = a => { const s = _shopState4(a); if (typeof s.avatar !== 'string') s.avatar = ''; return s; };
+const _applyLook4 = applyLook;
+applyLook = () => {
+  _applyLook4();
+  const av = shopState(active()).avatar;
+  $$('button.who, .tabbar [data-go="profil"]').forEach(b => {
+    let e = b.querySelector('.who-ava'); if (!e) { e = document.createElement('i'); e.className = 'who-ava'; b.querySelector('svg').after(e); }
+    e.textContent = av; b.classList.toggle('has-ava', !!av);
+  });
+};

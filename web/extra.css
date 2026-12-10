@@ -358,3 +358,9 @@
 .shoot-star::before{content:"";position:absolute;top:50%;right:70%;width:70px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,215,122,.8));transform:translateY(-50%)}
 .shoot-star.caught{animation:starCatch .4s ease forwards}
 @keyframes starCatch{to{opacity:0;scale:2.2}}
+.who-ava{font-style:normal;display:none;font-size:20px;line-height:1}
+.has-ava .who-ava{display:inline-block}
+.has-ava > svg{display:none}
+.tabbar .has-ava .who-ava{font-size:22px;height:24px}
+.shop-item .sp-title{font-style:normal}
+[data-shop^="avatar:"] .sp-title{font-size:40px;color:var(--ink)}
