@@ -68,6 +68,7 @@
     balloon: ['#balPump'],
     scratch: ['#scratchAll'],
     sicbo: ['#sicBet'],
+    safe: ['#safeN'],
   };
   const rowOf = el => el.closest('.row, .field') || el;
 

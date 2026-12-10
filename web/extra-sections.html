@@ -226,3 +226,24 @@
       </aside>
       <div class="recent" data-recent="balloon"></div>
     </section>
+
+    <!-- Tresor -->
+    <section class="page game" id="p-safe" hidden>
+      <div class="stage">
+        <p class="status" id="safeStatus">Code einstellen und den Tresor knacken.</p>
+        <div class="safe-door" id="safeDoor"><div class="safe-dials" id="safeDials"></div><div class="safe-handle"></div></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="safe"></div>
+        <div class="field"><span>Ziffern</span>
+          <div class="seg" id="safeN"><button data-v="1" aria-pressed="true">1 Ziffer</button><button data-v="2" aria-pressed="false">2 Ziffern</button><button data-v="3" aria-pressed="false">3 Ziffern</button></div>
+        </div>
+        <div class="row"><button class="btn primary" id="safeBtn" data-primary>Knacken</button><button class="btn auto" id="safeAuto">25× Auto</button></div>
+        <dl class="facts">
+          <div><dt>Gewinn bei richtigem Code</dt><dd id="safeMult">9,60×</dd></div>
+          <div><dt>Chance</dt><dd id="safeChance">10 %</dd></div>
+        </dl>
+        <p class="note">Stell mit den Pfeilen deinen Code ein. Stimmen alle gewählten Ziffern, springt der Tresor auf. Auszahlungsquote 96 %.</p>
+      </aside>
+      <div class="recent" data-recent="safe"></div>
+    </section>
