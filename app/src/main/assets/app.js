@@ -65,6 +65,7 @@
     roulette: ['#rouChip', '#rouUndo'],
     coin: ['#coinH'],
     chicken: ['#chickStep'],
+    balloon: ['#balPump'],
     scratch: ['#scratchAll'],
     sicbo: ['#sicBet'],
   };

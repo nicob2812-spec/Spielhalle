@@ -204,3 +204,25 @@
       </aside>
       <div class="recent" data-recent="between"></div>
     </section>
+
+    <!-- Ballon -->
+    <section class="page game" id="p-balloon" hidden>
+      <div class="stage">
+        <p class="status" id="balStatus">Pumpen, pumpen, pumpen … und rechtzeitig auszahlen.</p>
+        <div class="balloon-wrap" id="balWrap"><div class="balloon" id="balloon"><svg viewBox="0 0 100 130"><path d="M50 4C24 4 8 26 8 50c0 28 24 48 38 54l-4 8h16l-4-8c14-6 38-26 38-54C92 26 76 4 50 4z" fill="var(--bc,#ee4b45)"/><ellipse cx="34" cy="30" rx="10" ry="16" fill="#fff" opacity=".35" transform="rotate(-25 34 30)"/></svg><b id="balMult">1,00×</b></div><div class="bal-string"></div><div class="bal-burst" id="balBurst"></div></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="balloon"></div>
+        <div class="field"><span>Ballon</span>
+          <div class="seg" id="balDiff"><button data-v="easy" aria-pressed="false">Dick</button><button data-v="medium" aria-pressed="true">Normal</button><button data-v="hard" aria-pressed="false">Dünn</button></div>
+        </div>
+        <button class="btn" id="balPump" disabled>Pumpen</button>
+        <button class="btn primary block" id="balBtn" data-primary>Ballon holen</button>
+        <dl class="facts">
+          <div><dt>Pumpstöße</dt><dd id="balPumps">0</dd></div>
+          <div><dt>Platzrisiko pro Stoß</dt><dd id="balRisk">–</dd></div>
+        </dl>
+        <p class="note">Jeder Pumpstoß erhöht den Multiplikator, aber der Ballon kann platzen. Dann ist der Einsatz weg. Auszahlen geht nach jedem Stoß. Auszahlungsquote 98 %.</p>
+      </aside>
+      <div class="recent" data-recent="balloon"></div>
+    </section>
