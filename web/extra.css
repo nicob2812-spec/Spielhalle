@@ -276,3 +276,59 @@
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0);animation:ripple .55s ease-out forwards;pointer-events:none}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.promo.pj::after,.chest,.pnode.reach{animation:none!important}}
+
+/* ===================== Teil 3: Kartenkrieg ===================== */
+.war{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:100%;max-width:520px;margin:18px auto 6px}
+.war-side{display:grid;justify-items:center;gap:8px}
+.war-side p{font-size:13.5px;color:rgba(244,234,220,.75)}
+.war .hand{display:flex;justify-content:center;padding-left:34px;min-height:112px}
+.war .card.small{transform:scale(.8) translateY(8px);opacity:.75}
+.war .card.burn{margin-left:-62px;transform:rotate(-6deg)}
+.war-vs{font:600 22px/1 var(--display);color:var(--brass);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(219,166,66,.5)}
+.war-vs.tie{background:#c8242a;color:#fff;border-color:#ff8d86;animation:vsPulse .5s ease 4}
+@keyframes vsPulse{50%{transform:scale(1.25)}}
+.war-choice{justify-content:center;margin-top:14px;flex-wrap:wrap;gap:8px}
+.war-choice .btn{flex:1 1 140px}
+
+/* ===================== Zwischenzug ===================== */
+.betw{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px auto 10px}
+.betw .hand{padding-left:34px;min-height:112px;display:flex}
+.betw-mid{padding:8px;border-radius:14px;border:2px dashed rgba(219,166,66,.45);transition:border-color .3s,box-shadow .3s}
+.betw-mid.flip .card{animation:bwFlip .26s ease}
+@keyframes bwFlip{50%{transform:rotateY(90deg)}}
+.betw-mid.in{border-color:#62d9a3;box-shadow:0 0 24px rgba(98,217,163,.45)}
+.betw-mid.out{border-color:#ee4b45;box-shadow:0 0 18px rgba(238,75,69,.35)}
+.betw-odds{display:flex;flex-direction:column;align-items:center;gap:2px}
+.betw-odds span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,234,220,.6)}
+.betw-odds b{font:600 40px/1 var(--display);color:var(--brass)}
+.betw-odds small{font-size:13px;color:rgba(244,234,220,.7)}
+
+/* ===================== Sammelalbum ===================== */
+#albumBox{margin:0 0 22px}
+.alb-count{font:500 15px var(--sans,system-ui);color:var(--brass);margin-left:6px}
+.alb-set{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.alb-set.done{border-color:#2f8a5f;background:linear-gradient(135deg,rgba(47,138,95,.18),var(--surface))}
+.alb-head{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
+.alb-head span{color:var(--brass);font-weight:600}
+.alb-set.done .alb-head span{color:#62d9a3}
+.alb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:520px){.alb-grid{grid-template-columns:repeat(3,1fr)}.alb-card{aspect-ratio:auto;padding:10px 2px}.alb-card i{font-size:24px}}
+.alb-card{position:relative;aspect-ratio:3/4;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px),var(--raised);border:1px solid var(--line);color:rgba(244,234,220,.35)}
+.alb-card i{font-style:normal;font-size:28px;line-height:1}
+.alb-card small{font-size:11px;text-align:center;padding:0 3px}
+.alb-card.have{background:radial-gradient(circle at 50% 30%,rgba(219,166,66,.25),transparent 70%),var(--raised);border-color:rgba(219,166,66,.6);color:var(--ink)}
+.alb-card em{position:absolute;top:4px;right:5px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--brass);color:var(--brass-ink);border-radius:8px;padding:1px 5px}
+.alb-trade{align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ===================== Mystery-Box ===================== */
+.mystery{display:flex;gap:16px;align-items:center;padding:16px;margin:10px 0 18px;border-radius:16px;border:1px solid #7a3db8;
+  background:radial-gradient(circle at 15% 50%,rgba(160,90,230,.35),transparent 60%),linear-gradient(135deg,#2a1140,#170a22)}
+.mystery h2{font:500 22px/1.1 var(--display);margin-bottom:4px}
+.mystery p{font-size:13.5px;color:rgba(244,234,220,.8);margin-bottom:10px}
+.mb-box{flex:0 0 96px;width:96px;filter:drop-shadow(0 6px 14px rgba(122,61,184,.6));animation:mbFloat 2.6s ease-in-out infinite}
+@keyframes mbFloat{50%{transform:translateY(-6px) rotate(2deg)}}
+.mb-box.shake{animation:mbShake .12s linear infinite}
+@keyframes mbShake{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.05)}100%{transform:rotate(-8deg)}}
+.mb-box.pop{animation:mbPop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes mbPop{40%{transform:scale(1.35);filter:drop-shadow(0 0 30px #ffd77a)}}

@@ -107,12 +107,14 @@
     <!-- Shop -->
     <section class="page" id="p-shop" hidden>
       <p class="lead">Gib dein Spielgeld für Aussehen und Titel aus. Gekauftes bleibt für immer im Konto.</p>
+      <div id="mysteryBox"></div>
       <div id="shopBody"></div>
     </section>
 
     <!-- Erfolge -->
     <section class="page" id="p-erfolge" hidden>
       <div class="ach-head"><div class="ach-ring" id="achRing"></div><div><h2 id="achCount"></h2><p class="note">Jeder Erfolg bringt eine Belohnung in Spielgeld.</p></div></div>
+      <div id="albumBox"></div>
       <div class="ach-list" id="achList"></div>
     </section>
 
@@ -164,3 +166,41 @@
       <div class="recent" data-recent="chest"></div>
     </section>
 
+
+    <!-- Kartenkrieg -->
+    <section class="page game" id="p-war" hidden>
+      <div class="stage">
+        <p class="status" id="warStatus">Höhere Karte gewinnt. Ass ist am höchsten.</p>
+        <div class="war">
+          <div class="war-side"><p>Du</p><div class="hand" id="warP"></div></div>
+          <div class="war-vs" id="warVs">VS</div>
+          <div class="war-side"><p>Bank</p><div class="hand" id="warD"></div></div>
+        </div>
+        <div class="row war-choice" id="warChoice" hidden><button class="btn primary" id="warGo">Krieg! (Einsatz verdoppeln)</button><button class="btn" id="warGive">Aufgeben (halber Einsatz zurück)</button></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="war"></div>
+        <div class="row"><button class="btn primary" id="warBtn" data-primary>Karte ziehen</button><button class="btn auto" id="warAuto">25× Auto</button></div>
+        <p class="note">Gewinnst du, zahlt es 2×. Bei Gleichstand wählst du: Krieg (du setzt nochmal dasselbe, gewinnst du, bekommst du 3× deines ersten Einsatzes, Gleichstand im Krieg zählt für dich) oder aufgeben (halber Einsatz zurück). Im Auto-Modus wird immer Krieg gewählt.</p>
+      </aside>
+      <div class="recent" data-recent="war"></div>
+    </section>
+
+    <!-- Zwischenzug -->
+    <section class="page game" id="p-between" hidden>
+      <div class="stage">
+        <p class="status" id="betwStatus">Liegt die dritte Karte zwischen den beiden?</p>
+        <div class="betw">
+          <div class="hand" id="betwA"></div>
+          <div class="betw-mid" id="betwMid"><div class="hand" id="betwC"></div></div>
+          <div class="hand" id="betwB"></div>
+        </div>
+        <div class="betw-odds"><span>Quote</span><b id="betwOdds">–</b><small id="betwChance"></small></div>
+      </div>
+      <aside class="panel">
+        <div data-bet="between"></div>
+        <div class="row"><button class="btn" id="betwNew">Neue Karten</button><button class="btn primary" id="betwBtn" data-primary>Setzen</button></div>
+        <p class="note">Zwei Karten liegen offen. Liegt die dritte echt dazwischen, gewinnst du. Je enger die Lücke, desto höher die Quote. Neue Karten kosten nichts. Auszahlungsquote 96 %.</p>
+      </aside>
+      <div class="recent" data-recent="between"></div>
+    </section>
